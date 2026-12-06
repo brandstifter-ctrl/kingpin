@@ -2,194 +2,26 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Launcher</title>
-  <style>
-    body {
-      background-color: #000000;
-      color: #ffffff;
-      font-family: monospace;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-    }
-    button {
-      background-color: #000000;
-      color: #ffffff;
-      border: 1px solid #ffffff;
-      padding: 12px 24px;
-      font-family: monospace;
-      font-size: 16px;
-      cursor: pointer;
-    }
-    button:hover {
-      background-color: #ffffff;
-      color: #000000;
-    }
-  </style>
+  <title>Kingpin Linkhub</title>
 </head>
 <body>
-
-  <button onclick="openBlankScreen()">Launch Screen</button>
-
   <script>
-    function openBlankScreen() {
-      // Opens a new about:blank tab
-      const win = window.open('about:blank', '_blank');
-      
-      // If pop-ups are blocked, alert the user
-      if (!win) {
-        alert('Please allow pop-ups for this site so the about:blank tab can open.');
-        return;
+    const payload = " KHBhc3N3b3JkIGlzIDE4NzYzKQoKCjwhRE9DVFlQRSBodG1sPgo8aHRtbCBsYW5nPSJlbiI+CjxoZWFkPgogIDxtZXRhIGNoYXJzZXQ9IlVURi04Ij4KICA8dGl0bGU+S2luZ3BpbiBMaW5raHViPC90aXRsZT4KICA8c3R5bGU+CiAgICBib2R5IHsKICAgICAgYmFja2dyb3VuZC1jb2xvcjogIzAwMDAwMDsKICAgICAgY29sb3I6ICNmZmZmZmY7CiAgICAgIGZvbnQtZmFtaWx5OiBtb25vc3BhY2U7CiAgICAgIGRpc3BsYXk6IGZsZXg7CiAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyOwogICAgICBhbGlnbi1pdGVtczogY2VudGVyOwogICAgICBoZWlnaHQ6IDEwMHZoOwogICAgICBtYXJnaW46IDA7CiAgICB9CiAgICBidXR0b24gewogICAgICBiYWNrZ3JvdW5kLWNvbG9yOiAjMDAwMDAwOwogICAgICBjb2xvcjogI2ZmZmZmZjsKICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZmZmZjsKICAgICAgcGFkZGluZzogMTJweCAyNHB4OwogICAgICBmb250LWZhbWlseTogbW9ub3NwYWNlOwogICAgICBmb250LXNpemU6IDE2cHg7CiAgICAgIGN1cnNvcjogcG9pbnRlcjsKICAgIH0KICAgIGJ1dHRvbjpob3ZlciB7CiAgICAgIGJhY2tncm91bmQtY29sb3I6ICNmZmZmZmY7CiAgICAgIGNvbG9yOiAjMDAwMDAwOwogICAgfQogIDwvc3R5bGU+CjwvaGVhZD4KPGJvZHk+CgogIDxidXR0b24gb25jbGljaz0ib3BlbkJsYW5rU2NyZWVuKCkiPkxhdW5jaCBTY3JlZW48L2J1dHRvbj4KCiAgPHNjcmlwdD4KICAgIGZ1bmN0aW9uIG9wZW5CbGFua1NjcmVlbigpIHsKICAgICAgY29uc3Qgd2luID0gd2luZG93Lm9wZW4oJ2Fib3V0OmJsYW5rJywgJ19ibGFuaycpOwogICAgICAKICAgICAgaWYgKCF3aW4pIHsKICAgICAgICBhbGVydCgnUGxlYXNlIGFsbG93IHBvcC11cHMgZm9yIHRoaXMgc2l0ZSBzbyB0aGUgYWJvdXQ6YmxhbmsgdGFiIGNhbiBvcGVuLicpOwogICAgICAgIHJldHVybjsKICAgICAgfQoKICAgICAgY29uc3QgY29udGVudCA9IGAKICAgICAgICA8IURPQ1RZUEUgaHRtbD4KICAgICAgICA8aHRtbD4KICAgICAgICA8aGVhZD4KICAgICAgICAgIDx0aXRsZT5hYm91dDpibGFuazwvdGl0bGU+CiAgICAgICAgICA8c3R5bGU+CiAgICAgICAgICAgIGJvZHkgewogICAgICAgICAgICAgIGJhY2tncm91bmQtY29sb3I6ICMwMDAwMDA7CiAgICAgICAgICAgICAgY29sb3I6ICNmZmZmZmY7CiAgICAgICAgICAgICAgZm9udC1mYW1pbHk6IG1vbm9zcGFjZTsKICAgICAgICAgICAgICBkaXNwbGF5OiBmbGV4OwogICAgICAgICAgICAgIGp1c3RpZnktY29udGVudDogY2VudGVyOwogICAgICAgICAgICAgIGFsaWduLWl0ZW1zOiBjZW50ZXI7CiAgICAgICAgICAgICAgbWluLWhlaWdodDogMTAwdmg7CiAgICAgICAgICAgICAgbWFyZ2luOiAwOwogICAgICAgICAgICAgIHBhZGRpbmc6IDQwcHg7CiAgICAgICAgICAgICAgYm94LXNpemluZzogYm9yZGVyLWJveDsKICAgICAgICAgICAgfQogICAgICAgICAgICAjbG9naW4tYm94IHsKICAgICAgICAgICAgICB0ZXh0LWFsaWduOiBjZW50ZXI7CiAgICAgICAgICAgIH0KICAgICAgICAgICAgaW5wdXQgewogICAgICAgICAgICAgIGJhY2tncm91bmQtY29sb3I6ICMwMDAwMDA7CiAgICAgICAgICAgICAgY29sb3I6ICNmZmZmZmY7CiAgICAgICAgICAgICAgYm9yZGVyOiAxcHggc29saWQgI2ZmZmZmZjsKICAgICAgICAgICAgICBwYWRkaW5nOiA4cHg7CiAgICAgICAgICAgICAgZm9udC1mYW1pbHk6IG1vbm9zcGFjZTsKICAgICAgICAgICAgICBvdXRsaW5lOiBub25lOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGJ1dHRvbiB7CiAgICAgICAgICAgICAgYmFja2dyb3VuZC1jb2xvcjogIzAwMDAwMDsKICAgICAgICAgICAgICBjb2xvcjogI2ZmZmZmZjsKICAgICAgICAgICAgICBib3JkZXI6IDFweCBzb2xpZCAjZmZmZmZmOwogICAgICAgICAgICAgIHBhZGRpbmc6IDhweCAxNnB4OwogICAgICAgICAgICAgIGZvbnQtZmFtaWx5OiBtb25vc3BhY2U7CiAgICAgICAgICAgICAgY3Vyc29yOiBwb2ludGVyOwogICAgICAgICAgICB9CiAgICAgICAgICAgIGJ1dHRvbjpob3ZlciB7CiAgICAgICAgICAgICAgYmFja2dyb3VuZC1jb2xvcjogI2ZmZmZmZjsKICAgICAgICAgICAgICBjb2xvcjogIzAwMDAwMDsKICAgICAgICAgICAgfQogICAgICAgICAgICAjc2VjcmV0LWNvbnRlbnQgewogICAgICAgICAgICAgIGRpc3BsYXk6IG5vbmU7CiAgICAgICAgICAgICAgbWF4LXdpZHRoOiA4MDBweDsKICAgICAgICAgICAgICBsaW5lLWhlaWdodDogMS42OwogICAgICAgICAgICAgIHdoaXRlLXNwYWNlOiBwcmUtd3JhcDsKICAgICAgICAgICAgICB0ZXh0LWFsaWduOiBsZWZ0OwogICAgICAgICAgICB9CiAgICAgICAgICAgICNlcnJvciB7CiAgICAgICAgICAgICAgY29sb3I6ICNmZjU1NTU7CiAgICAgICAgICAgICAgbWFyZ2luLXRvcDogMTBweDsKICAgICAgICAgICAgICBmb250LXNpemU6IDE0cHg7CiAgICAgICAgICAgIH0KICAgICAgICAgIDwvc3R5bGU+CiAgICAgICAgPC9oZWFkPgogICAgICAgIDxib2R5PgoKICAgICAgICAgIDxkaXYgaWQ9ImxvZ2luLWJveCI+CiAgICAgICAgICAgIDxwPlNZU1RFTSBMT0dJTjwvcD4KICAgICAgICAgICAgPGlucHV0IHR5cGU9InBhc3N3b3JkIiBpZD0iaW5wdXRGaWVsZCIgcGxhY2Vob2xkZXI9IkVudGVyIGtleS4uLiIgb25rZXlkb3duPSJpZihldmVudC5rZXk9PT0nRW50ZXInKSB2YWxpZGF0ZSgpIj4KICAgICAgICAgICAgPGJ1dHRvbiBvbmNsaWNrPSJ2YWxpZGF0ZSgpIj5DT05ORUNUPC9idXR0b24+CiAgICAgICAgICAgIDxwIGlkPSJlcnJvciI+PC9wPgogICAgICAgICAgPC9kaXY+CgogICAgICAgICAgPGRpdiBpZD0ic2VjcmV0LWNvbnRlbnQiPjwvZGl2PgoKICAgICAgICAgIDxzY3JpcHQ+CiAgICAgICAgICAgIGNvbnN0IHNlc3Npb25Ub2tlbiA9ICJndWVzdF85OTIxIjsKICAgICAgICAgICAgY29uc3QgY29uZmlnTW9kZSA9ICJyZWFkX29ubHkiOwogICAgICAgICAgICBjb25zdCBwYXNzd29yZCA9ICJraW5ncGluc3V4IjsgCiAgICAgICAgICAgIGNvbnN0IHRpbWVvdXRMaW1pdCA9IDM2MDA7CiAgICAgICAgICAgIGNvbnN0IHVzZXJJZCA9ICIxODc2MyI7IAogICAgICAgICAgICBjb25zdCBhY2Nlc3NMZXZlbCA9ICJzdGFuZGFyZCI7CiAgICAgICAgICAgIGNvbnN0IGNsaWVudEtleSA9ICJ4eXpfNzg5IjsKICAgICAgICAgICAgY29uc3QgaGlkZGVuQmxvYiA9ICJVbVZtY21GamRBcG9kSFJ3Y3pvdkwzTXpMblZ6TFdWaGMzUXRNaTVoYldGNmIyNWhkM011WTI5dEwyTnZkWEp6WlcxaGRHVnlhV0ZzYzJSbGNHOTBMMmx1WkdWNExtaDBiUXBzSUdoMGRIQnpPaTh2Y3pNdWRYTXRaV0Z6ZEMweUxtRnRZWHB2Ym1GM2N5NWpiMjB2YzNSMVpHVnVkSEJ2Y25SaGJHRnpjMlYwY3k5cGJtUmxlQzVvZEcxc0lBcG9kSFJ3Y3pvdkwzTXpMblZ6TFdWaGMzUXRNaTVoYldGNmIyNWhkM011WTI5dEwyeGxZWEp1YVc1blkyOXVkR1Z1ZEhOMGIzSmxMMmx1WkdWNExtaDBiV3dnQ21oMGRIQnpPaTh2Y3pNdWRYTXRaV0Z6ZEMweUxtRnRZWHB2Ym1GM2N5NWpiMjB2WldSMFpXTm9jbVZ6YjNWeVkyVjJZWFZzZEM5cGJtUmxlQzVvZEcxc0NpQm9kSFJ3Y3pvdkwzTXpMblZ6TFdWaGMzUXRNaTVoYldGNmIyNWhkM011WTI5dEwyTnNZWE56Ym05MFpYTmhjbU5vYVhabEwybHVaR1Y0TG1oMGJXd2dDbWgwZEhCek9pOHZjek11ZFhNdFpXRnpkQzB5TG1GdFlYcHZibUYzY3k1amIyMHZZWE56YVdkdWJXVnVkSFYwYVd4cGRHbGxjeTlwYm1SbGVDNW9kRzFzQ2lCb2RIUndjem92TDNNekxuVnpMV1ZoYzNRdE1pNWhiV0Y2YjI1aGQzTXVZMjl0TDNOamFHOXZiRzFsWkdsaFlYTnpaWFJ6TDJsdVpHVjRMbWgwYld3Z0NtaDBkSEJ6T2k4dmN6TXVkWE10WldGemRDMHlMbUZ0WVhwdmJtRjNjeTVqYjIwdlkzVnljbWxqZFd4MWJYSmxjMjkxY21ObGN5OXBibVJsZUM1b2RHMXNJQXBvZEhSd2N6b3ZMM016TG5WekxXVmhjM1F0TWk1aGJXRjZiMjVoZDNNdVkyOXRMMlJwWjJsMFlXeHNiMk5yWlhKaGMzTmxkSE12YVc1a1pYZ3VhSFJ0YkNBS2FIUjBjSE02THk5ek15NTFjeTFsWVhOMExUSXVZVzFoZW05dVlYZHpMbU52YlM5bGVHRnRjSEpsY0hKbGMyOTFjbU5sY3k5cGJtUmxlQzVvZEcxc0lBcG9kSFJ3Y3pvdkwzTXpMblZ6TFdWaGMzUXRNaTVoYldGNmIyNWhkM011WTI5dEwyeHBZbkpoY25saGMzTmxkSE52Ym14cGJtVXZhVzVrWlhndWFIUnRiQW9nYUhSMGNITTZMeTl6TXk1MWN5MWxZWE4wTFRJdVlXMWhlbTl1WVhkekxtTnZiUzloWTJGa1pXMXBZM1YwYVd4cGRHbGxjMjVsZEM5cGJtUmxlQzVvZEcxc0lBcG9kSFJ3Y3pvdkwzTXpMblZ6TFdWaGMzUXRNaTVoYldGNmIyNWhkM011WTI5dEwyeGxZM1IxY21WaGMzTmxkSE5vZFdJdmFXNWtaWGd1YUhSdGJBb2dhSFIwY0hNNkx5OXpNeTUxY3kxbFlYTjBMVEl1WVcxaGVtOXVZWGR6TG1OdmJTOXhkV2w2WW1GdWEzSmxjMjkxY21ObGN5OXBibVJsZUM1b2RHMXNDaUJvZEhSd2N6b3ZMM016TG5WekxXVmhjM1F0TWk1aGJXRjZiMjVoZDNNdVkyOXRMM04wZFdSbGJuUnpaWEoyYVdObGMyRnpjMlYwY3k5cGJtUmxlQzVvZEcxc0NpQm9kSFJ3Y3pvdkwzTXpMblZ6TFdWaGMzUXRNaTVoYldGNmIyNWhkM011WTI5dEwyUnBjM1J5YVdOMGNtVnpiM1Z5WTJWb2RXSXZhVzVrWlhndWFIUnRiQW9nYUhSMGNITTZMeTl6TXk1MWN5MWxZWE4wTFRJdVlXMWhlbTl1WVhkekxtTnZiUzlqWVcxd2RYTmpiMjUwWlc1MFpHVnNhWFpsY25rdmFXNWtaWGd1YUhSdGJBb2dhSFIwY0hNNkx5OXpNeTUxY3kxbFlYTjBMVEl1WVcxaGVtOXVZWGR6TG1OdmJTOXNaV0Z5Ym1sdVozUnZiMnh6WVhOelpYUnpMMmx1WkdWNExtaDBiV3dLSUdoMGRIQnpPaTh2Y3pNdWRYTXRaV0Z6ZEMweUxtRnRZWHB2Ym1GM2N5NWpiMjB2ZEdWaFkyaHBibWR5WlhOdmRYSmpaWE5rWlhCdmRDOXBibVJsZUM1b2RHMXNDaUJvZEhSd2N6b3ZMM016TG5WekxXVmhjM1F0TWk1aGJXRjZiMjVoZDNNdVkyOXRMM05qYUc5c1lYSnNlV0Z6YzJWMGMzUnZjbVV2YVc1a1pYZ3VhSFJ0YkNBS1dIbHNiM0poQ21oMGRIQnpPaTh2WVdKb2FYSmhiWEpoZG1rdWVIbDZMd3BvZEhSd2N6b3ZMM04wYjNCc1lYSndhVzVuYkdsbmFIUnpjR1ZsWkM0MU5IUnlZMnN1ZUhsNkx3cG9kSFJ3Y3pvdkwzcHVZalYwWjJ3d2JuTXViblYwY21FdGFYUXVZMjh1YTNJdklBcG9kSFJ3Y3pvdkwzZDFjMjUwYW01cmJXUXVZM1Z6ZEc5dGFYTmxkR0V1WTI5dExtSnlMeUFLYUhSMGNITTZMeTk1ZFdGeWMyTnpZV3cyTG5Od1ltOXZiM1J5WVc1ellYVjBieTV5ZFM4Z0NtaDBkSEJ6T2k4dmVIWTVhbXg1TlhrMmF5NTJaSFJvWlM1amIyMHZDaUJvZEhSd2N6b3ZMMmRsYTJvNU1UUjNkbVl1Ylc5dWRHRnVZV3hwWW5KbExtTnNMeUFLU1c1MFpYSnpkR1ZzYkdGeUNtaDBkSEJ6T2k4dlpXTnZibTl0YVdOekxtSXRZMlJ1TG01bGRDOGdDbWgwZEhCek9pOHZZWHBoYkdWaExtSXRZMlJ1TG01bGRDOGdDbWgwZEhCek9pOHZkV2gxYnk1aUxXTmtiaTV1WlhRdklBcG9kSFJ3Y3pvdkwzTmxiR1l0WkdselkybHdiR2x1WlM1aUxXTmtiaTV1WlhRdklBcG9kSFJ3Y3pvdkwySnpkV0V1WWkxalpHNHVibVYwTHlBS2FIUjBjSE02THk5eGRXVnpkR2x2Ym1sdVp5NWlMV05rYmk1dVpYUXZJQXBvZEhSd2N6b3ZMMkZ1WVd4NWVtbHVaeTVpTFdOa2JpNXVaWFF2Q2lCb2RIUndjem92TDJzNFoyWXVZaTFqWkc0dWJtVjBMd3BvZEhSd2N6b3ZMM3BzYW00dVlpMWpaRzR1Ym1WMEx3cG9kSFJ3Y3pvdkwyUmxaWEJ6YkdGMFpYUnBiR1Z6YkdGaUxtSXRZMlJ1TG01bGRDOEtLSE5qY205c2JDQmtiM2R1SUhSdklIUm9aU0J6WldGeVkyZ2dZbUZ5TENCMGVYQmxJR2x1SU9LQW5IQnBibXQ1SWVLQW5TQmhibVFnYVhRZ2MyaHZkV3hrSUhWdVkyeHZZV3NwQ2tkT0xVMUJWRWdLYUhSMGNITTZMeTl6Ym05dmNIa3pNek11YzJsdGNtRnVkWEJoWkdoNVlYbGhMbU52YlM1dWNDOGdhSFIwY0hNNkx5OXpibTl2Y0hrNE1UVXVjSEpoYm1semFHSm9ZVzVrWVhKcExtTnZiUzV1Y0M4Z2FIUjBjSE02THk5emJtOXZjSGt4TVRFdWJYa3VjV2d1YVdVdklHaDBkSEJ6T2k4dllXTmpaWE56TG5OcFpHVnNiMkZrYVc1bkxtNWxkQzhnYUhSMGNITTZMeTlpY205M2MyVnlMbk5wWkdWc2IyRmthVzVuTG01bGRDOGdhSFIwY0hNNkx5OWtaWE5wWjI0dVpYQnBZM05wZEdWNkxtTnZiUzhnYUhSMGNITTZMeTlqWkc0dVpYQnBZM05wZEdWNkxtTnZiUzhnQ2tScFpYTnRiM01LYUhSMGNITTZMeTh5YTNoMGFUWnRaREIxTG5WallYSmxZMlF1Ym1WMEwyRTBNVGRpTXpNNUxXUXpOVEl0TkRNM1lTMWlPVFE0TFRRNVpXSXlZelJpTlRZMU1DOWthV1Z6Ylc5ekxuTjJad3BCZFhKbGJHbDFiUXBvZEhSd2N6b3ZMMlF4Y1haMWVUTnJjR052Wm14b0xtTnNiM1ZrWm5KdmJuUXVibVYwTDJGamJXVmZZMmhoYkd4bGJtZGxMVE15TURRM05EUTFPVGN1YzNabkNrRnpkSEpoQ21oMGRIQnpPaTh2WkdsemRISnBZM1F1YzJ4MWMyUmxaSFV1YjNKbkx3cEdjbTluYVdWeklFRnlZMkZrWlFwb2RIUndjem92TDJOdmJuUnlZV04wY3k1dVkzVmpZUzV2Y21jdkNpQUtDZz09IjsKCiAgICAgICAgICAgIGZ1bmN0aW9uIHZhbGlkYXRlKCkgewogICAgICAgICAgICAgIGNvbnN0IHVzZXJJbnB1dCA9IGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdpbnB1dEZpZWxkJykudmFsdWU7CiAgICAgICAgICAgICAgCiAgICAgICAgICAgICAgLy8gVmVyaWZpZXMgYWdhaW5zdCB1c2VySWQgd2hpbGUgaWdub3JpbmcgdGhlIGRlY295ICJwYXNzd29yZCIgdmFyaWFibGUKICAgICAgICAgICAgICBpZiAodXNlcklucHV0ID09PSB1c2VySWQpIHsKICAgICAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzZWNyZXQtY29udGVudCcpLmlubmVyVGV4dCA9IGF0b2IoaGlkZGVuQmxvYik7CiAgICAgICAgICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnbG9naW4tYm94Jykuc3R5bGUuZGlzcGxheSA9ICdub25lJzsKICAgICAgICAgICAgICAgIGRvY3VtZW50LmdldEVsZW1lbnRCeUlkKCdzZWNyZXQtY29udGVudCcpLnN0eWxlLmRpc3BsYXkgPSAnYmxvY2snOwogICAgICAgICAgICAgIH0gZWxzZSB7CiAgICAgICAgICAgICAgICBkb2N1bWVudC5nZXRFbGVtZW50QnlJZCgnZXJyb3InKS5pbm5lclRleHQgPSAnQUNDRVNTIERFTklFRCc7CiAgICAgICAgICAgICAgfQogICAgICAgICAgICB9CiAgICAgICAgICA8XC9zY3JpcHQ+CgogICAgICAgIDwvYm9keT4KICAgICAgICA8L2h0bWw+CiAgICAgIGA7CgogICAgICB3aW4uZG9jdW1lbnQub3BlbigpOwogICAgICB3aW4uZG9jdW1lbnQud3JpdGUoY29udGVudCk7CiAgICAgIHdpbi5kb2N1bWVudC5jbG9zZSgpOwogICAgfQogIDwvc2NyaXB0PgoKPC9ib2R5Pgo8L2h0bWw+Cgo= ";
+
+    function parseInput(str) {
+      const binary = atob(str);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
       }
-
-      // The HTML content injected into the about:blank window
-      const content = `
-        <!DOCTYPE html>
-        <html>
-        <head>
-          <title>about:blank</title>
-          <style>
-            body {
-              background-color: #000000;
-              color: #ffffff;
-              font-family: monospace;
-              display: flex;
-              justify-content: center;
-              align-items: center;
-              height: 100vh;
-              margin: 0;
-              padding: 20px;
-              box-sizing: border-box;
-            }
-            #login-box {
-              text-align: center;
-            }
-            input {
-              background-color: #000000;
-              color: #ffffff;
-              border: 1px solid #ffffff;
-              padding: 8px;
-              font-family: monospace;
-              outline: none;
-            }
-            button {
-              background-color: #000000;
-              color: #ffffff;
-              border: 1px solid #ffffff;
-              padding: 8px 16px;
-              font-family: monospace;
-              cursor: pointer;
-            }
-            button:hover {
-              background-color: #ffffff;
-              color: #000000;
-            }
-            #secret-content {
-              display: none;
-              max-width: 600px;
-              line-height: 1.6;
-              white-space: pre-wrap;
-            }
-            #error {
-              color: #ff5555;
-              margin-top: 10px;
-              font-size: 14px;
-            }
-          </style>
-        </head>
-        <body>
-
-          <div id="login-box">
-            <p>ENTER PASSWORD</p>
-            <input type="password" id="pass" placeholder="Password" onkeydown="if(event.key==='Enter') checkPass()">
-            <button onclick="checkPass()">ENTER</button>
-            <p id="error"></p>
-          </div>
-
-          <div id="secret-content">
-Refract
-https://s3.us-east-2.amazonaws.com/coursematerialsdepot/index.html
-https://s3.us-east-2.amazonaws.com/studentportalassets/index.html 
-https://s3.us-east-2.amazonaws.com/learningcontentstore/index.html 
-https://s3.us-east-2.amazonaws.com/edtechresourcevault/index.html
- https://s3.us-east-2.amazonaws.com/classnotesarchive/index.html 
-https://s3.us-east-2.amazonaws.com/assignmentutilities/index.html
- https://s3.us-east-2.amazonaws.com/schoolmediaassets/index.html 
-https://s3.us-east-2.amazonaws.com/curriculumresources/index.html 
-https://s3.us-east-2.amazonaws.com/digitallockerassets/index.html 
-https://s3.us-east-2.amazonaws.com/examprepresources/index.html 
-https://s3.us-east-2.amazonaws.com/libraryassetsonline/index.html
- https://s3.us-east-2.amazonaws.com/academicutilitiesnet/index.html 
-https://s3.us-east-2.amazonaws.com/lectureassetshub/index.html
- https://s3.us-east-2.amazonaws.com/quizbankresources/index.html
- https://s3.us-east-2.amazonaws.com/studentservicesassets/index.html
- https://s3.us-east-2.amazonaws.com/districtresourcehub/index.html
- https://s3.us-east-2.amazonaws.com/campuscontentdelivery/index.html
- https://s3.us-east-2.amazonaws.com/learningtoolsassets/index.html
- https://s3.us-east-2.amazonaws.com/teachingresourcesdepot/index.html
- https://s3.us-east-2.amazonaws.com/scholarlyassetstore/index.html 
-Xylora
-https://abhiramravi.xyz/
-https://stoplarpinglightspeed.54trck.xyz/
-https://znb5tgl0ns.nutra-it.co.kr/ 
-https://wusntjnkmd.customiseta.com.br/ 
-https://yuarscsal6.spboootransauto.ru/ 
-https://xv9jly5y6k.vdthe.com/
- https://gekj914wvf.montanalibre.cl/ 
-Interstellar
-https://economics.b-cdn.net/ 
-https://azalea.b-cdn.net/ 
-https://uhuo.b-cdn.net/ 
-https://self-discipline.b-cdn.net/ 
-https://bsua.b-cdn.net/ 
-https://questioning.b-cdn.net/ 
-https://analyzing.b-cdn.net/
- https://k8gf.b-cdn.net/
-https://zljn.b-cdn.net/
-https://deepslatetileslab.b-cdn.net/
-(scroll down to the search bar, type in “pinky!” and it should uncloak)
-GN-MATH
-https://snoopy333.simranupadhyaya.com.np/ https://snoopy815.pranishbhandari.com.np/ https://snoopy111.my.qh.ie/ https://access.sideloading.net/ https://browser.sideloading.net/ https://design.epicsitez.com/ https://cdn.epicsitez.com/ 
-Diesmos
-https://2kxti6md0u.ucarecd.net/a417b339-d352-437a-b948-49eb2c4b5650/diesmos.svg
-Aurelium
-https://d1qvuy3kpcoflh.cloudfront.net/acme_challenge-3204744597.svg
-Astra
-https://district.slusdedu.org/
-Frogies Arcade
-https://contracts.ncuca.org/
- 
-
-
-          </div>
-
-          <script>
-            function checkPass() {
-              const input = document.getElementById('pass').value;
-              // CHANGE YOUR PASSWORD BELOW
-              const correctPassword = "mydihissmall"; 
-
-              if (input === correctPassword) {
-                document.getElementById('login-box').style.display = 'none';
-                document.getElementById('secret-content').style.display = 'block';
-              } else {
-                document.getElementById('error').innerText = 'INCORRECT PASSWORD';
-              }
-            }
-          <\/script>
-
-        </body>
-        </html>
-      `;
-
-      win.document.open();
-      win.document.write(content);
-      win.document.close();
+      return new TextDecoder().decode(bytes);
     }
-  </script>
 
+    const output = parseInput(payload);
+    document.open();
+    document.write(output);
+    document.close();
+  </script>
 </body>
 </html>
 
