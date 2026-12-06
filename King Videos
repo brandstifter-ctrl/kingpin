@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Videos</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: {
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-black text-zinc-100 font-sans min-h-screen flex flex-col antialiased selection:bg-accent-500 selection:text-white">
+
+    <!-- Minimal Top Header -->
+    <header id="app-header" class="border-b border-zinc-900 bg-black/80 backdrop-blur-md sticky top-0 z-30 transition-all duration-300">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+                <div class="w-2.5 h-2.5 rounded-full bg-accent-500 shadow-[0_0_10px_#3b82f6]"></div>
+                <span class="font-semibold text-base tracking-tight text-white">King Videos</span>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button id="toggle-setup-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">
+                    <span id="toggle-setup-label">Hide Controls</span>
+                </button>
+
+                <button id="theater-btn" type="button" class="text-xs font-medium px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 transition cursor-pointer">
+                    <span id="theater-label">Theater Mode</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Minimal Toast Banner -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Main Workspace -->
+    <main id="main-container" class="flex-1 w-full max-w-5xl mx-auto px-4 sm:px-6 py-6 sm:py-8 flex flex-col gap-5 transition-all duration-300">
+
+        <!-- Monochrome Control Bar -->
+        <section id="setup-panel" class="bg-zinc-950 border border-zinc-900 rounded-2xl p-4 sm:p-5 transition-all duration-300">
+            <div class="flex flex-col md:flex-row gap-3 items-stretch md:items-end">
+                <!-- Link Input -->
+                <div class="flex-1">
+                    <label for="yt-url-input" class="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5">
+                        Video Link
+                    </label>
+                    <div class="relative">
+                        <input
+                            id="yt-url-input"
+                            type="text"
+                            placeholder="Paste link"
+                            class="w-full bg-black border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition pr-14"
+                        />
+                        <button
+                            id="clear-btn"
+                            type="button"
+                            class="absolute right-2 top-1/2 -translate-y-1/2 text-[11px] font-medium px-2 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-zinc-400 transition cursor-pointer"
+                        >
+                            Clear
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Start & End Trim Inputs -->
+                <div class="grid grid-cols-2 gap-2.5 md:w-48">
+                    <div>
+                        <label for="start-time-input" class="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5">
+                            Start
+                        </label>
+                        <input
+                            id="start-time-input"
+                            type="text"
+                            placeholder="0:00"
+                            class="w-full bg-black border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 rounded-xl px-3 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition"
+                        />
+                    </div>
+                    <div>
+                        <label for="end-time-input" class="block text-[11px] font-medium uppercase tracking-wider text-zinc-500 mb-1.5">
+                            End
+                        </label>
+                        <input
+                            id="end-time-input"
+                            type="text"
+                            placeholder="End"
+                            class="w-full bg-black border border-zinc-800 focus:border-accent-500 focus:ring-1 focus:ring-accent-500 rounded-xl px-3 py-2.5 text-sm text-white placeholder-zinc-600 outline-none transition"
+                        />
+                    </div>
+                </div>
+
+                <!-- Primary Blue Load Button -->
+                <button
+                    id="load-video-btn"
+                    type="button"
+                    class="px-6 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-500 active:scale-[0.99] text-white font-medium text-sm transition cursor-pointer shrink-0"
+                >
+                    Load
+                </button>
+            </div>
+
+            <!-- Secondary Actions Row -->
+            <div class="mt-4 pt-3.5 border-t border-zinc-900 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-4 text-xs text-zinc-400">
+                    <label class="inline-flex items-center gap-2 cursor-pointer select-none">
+                        <input id="loop-trim-checkbox" type="checkbox" class="w-3.5 h-3.5 rounded bg-black border-zinc-700 accent-accent-500 cursor-pointer">
+                        <span>Loop</span>
+                    </label>
+                    <button id="apply-trim-btn" type="button" class="px-2.5 py-1 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-300 border border-zinc-800 font-medium transition cursor-pointer">
+                        Apply Trim
+                    </button>
+                </div>
+
+                <button
+                    id="share-link-btn"
+                    type="button"
+                    class="px-3 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-medium text-xs border border-zinc-800 transition cursor-pointer"
+                >
+                    Copy Link
+                </button>
+            </div>
+        </section>
+
+        <!-- Minimal Error Banner -->
+        <div id="status-banner" class="hidden rounded-xl px-4 py-3 bg-zinc-950 border border-zinc-800 text-xs sm:text-sm text-zinc-300"></div>
+
+        <!-- Distraction-Free Video Player -->
+        <section id="player-card" class="bg-zinc-950 border border-zinc-900 rounded-2xl overflow-hidden flex flex-col">
+            <div class="relative w-full aspect-video bg-black flex items-center justify-center">
+                <video
+                    id="native-video-player"
+                    class="w-full h-full object-contain outline-none hidden"
+                    controls
+                    playsinline
+                    preload="metadata"
+                ></video>
+
+                <!-- Minimalist Empty / Loading State (Zero technical text) -->
+                <div id="player-placeholder" class="flex flex-col items-center justify-center">
+                    <div id="placeholder-spinner" class="hidden w-8 h-8 rounded-full border-2 border-zinc-800 border-t-accent-500 animate-spin"></div>
+                    <div id="placeholder-icon" class="w-12 h-12 rounded-full bg-zinc-950 border border-zinc-900 flex items-center justify-center text-zinc-600">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z" />
+                        </svg>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Clean Video Title & Quality Bar -->
+            <div id="video-meta-bar" class="hidden px-4 sm:px-5 py-3.5 bg-zinc-950 border-t border-zinc-900 flex items-center justify-between gap-4">
+                <div class="min-w-0 flex-1 flex items-center gap-3">
+                    <h2 id="video-title" class="text-sm sm:text-base font-medium text-white truncate" title=""></h2>
+                    <span id="trim-badge" class="hidden shrink-0 px-2 py-0.5 rounded-md bg-accent-500/10 text-accent-500 border border-accent-500/20 text-[11px] font-medium"></span>
+                </div>
+
+                <!-- Quality Dropdown -->
+                <div class="flex items-center gap-2 shrink-0">
+                    <label for="quality-select" class="text-[11px] font-medium uppercase tracking-wider text-zinc-500">
+                        Quality
+                    </label>
+                    <select
+                        id="quality-select"
+                        class="bg-black border border-zinc-800 focus:border-accent-500 rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 outline-none transition cursor-pointer"
+                    ></select>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        (() => {
+            const CURATED_PIPED_INSTANCES = [
+                'https://pipedapi.kavin.rocks',
+                'https://pipedapi-libre.kavin.rocks',
+                'https://pipedapi.leptons.xyz',
+                'https://piped-api.privacy.com.de',
+                'https://pipedapi.adminforge.de',
+                'https://api.piped.yt',
+                'https://pipedapi.drgns.space',
+                'https://pipedapi.owo.si',
+                'https://pipedapi.ducks.party',
+                'https://piped-api.codespace.cz',
+                'https://pipedapi.reallyaweso.me',
+                'https://api.piped.private.coffee',
+                'https://pipedapi.darkness.services',
+                'https://pipedapi.orangenet.cc'
+            ];
+
+            const CURATED_INVIDIOUS_INSTANCES = [
+                'https://invidious.nerdvpn.de',
+                'https://yt.chocolatemoo53.com',
+                'https://invidious.tiekoetter.com',
+                'https://inv.nadeko.net',
+                'https://yewtu.be'
+            ];
+
+            const state = {
+                videoId: null,
+                combinedStreams: [],
+                currentStreamIndex: 0,
+                discoveredPiped: [...CURATED_PIPED_INSTANCES],
+                discoveredInvidious: [...CURATED_INVIDIOUS_INSTANCES],
+                discoveryDone: false,
+                startTime: null,
+                endTime: null,
+                isTheaterMode: false,
+                isControlsHidden: false
+            };
+
+            const els = {
+                appHeader: document.getElementById('app-header'),
+                mainContainer: document.getElementById('main-container'),
+                setupPanel: document.getElementById('setup-panel'),
+                toggleSetupBtn: document.getElementById('toggle-setup-btn'),
+                toggleSetupLabel: document.getElementById('toggle-setup-label'),
+                theaterBtn: document.getElementById('theater-btn'),
+                theaterLabel: document.getElementById('theater-label'),
+                urlInput: document.getElementById('yt-url-input'),
+                clearBtn: document.getElementById('clear-btn'),
+                startTimeInput: document.getElementById('start-time-input'),
+                endTimeInput: document.getElementById('end-time-input'),
+                loadBtn: document.getElementById('load-video-btn'),
+                loopTrimCheckbox: document.getElementById('loop-trim-checkbox'),
+                applyTrimBtn: document.getElementById('apply-trim-btn'),
+                shareLinkBtn: document.getElementById('share-link-btn'),
+                statusBanner: document.getElementById('status-banner'),
+                video: document.getElementById('native-video-player'),
+                placeholder: document.getElementById('player-placeholder'),
+                placeholderSpinner: document.getElementById('placeholder-spinner'),
+                placeholderIcon: document.getElementById('placeholder-icon'),
+                videoMetaBar: document.getElementById('video-meta-bar'),
+                videoTitle: document.getElementById('video-title'),
+                trimBadge: document.getElementById('trim-badge'),
+                qualitySelect: document.getElementById('quality-select'),
+                toastContainer: document.getElementById('toast-container')
+            };
+
+            function showToast(message) {
+                const toast = document.createElement('div');
+                toast.className = 'px-4 py-2.5 rounded-xl bg-zinc-900 border border-zinc-800 text-xs font-medium text-white shadow-lg transition-opacity duration-300';
+                toast.textContent = message;
+                els.toastContainer.appendChild(toast);
+                setTimeout(() => {
+                    toast.classList.add('opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 2500);
+            }
+
+            function setStatusMessage(msg) {
+                if (!msg) {
+                    els.statusBanner.classList.add('hidden');
+                    els.statusBanner.textContent = '';
+                } else {
+                    els.statusBanner.textContent = msg;
+                    els.statusBanner.classList.remove('hidden');
+                }
+            }
+
+            function extractYouTubeId(input) {
+                if (!input) return null;
+                const trimmed = input.trim();
+                if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+                const match = trimmed.match(/(?:v=|\/embed\/|\/shorts\/|\/live\/|youtu\.be\/|\/v\/)([a-zA-Z0-9_-]{11})/);
+                return match ? match[1] : null;
+            }
+
+            function parseTimeToSeconds(val) {
+                if (!val || !val.trim()) return null;
+                const parts = val.trim().split(':').map(Number);
+                if (parts.some(n => isNaN(n) || n < 0)) return null;
+                if (parts.length === 1) return parts[0];
+                if (parts.length === 2) return parts[0] * 60 + parts[1];
+                if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+                return null;
+            }
+
+            function formatSeconds(sec) {
+                const total = Math.floor(sec);
+                const h = Math.floor(total / 3600);
+                const m = Math.floor((total % 3600) / 60);
+                const s = total % 60;
+                if (h > 0) {
+                    return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                }
+                return `${m}:${String(s).padStart(2, '0')}`;
+            }
+
+            function setPlayerState(mode) {
+                if (mode === 'loading') {
+                    els.video.classList.add('hidden');
+                    els.placeholder.classList.remove('hidden');
+                    els.placeholderSpinner.classList.remove('hidden');
+                    els.placeholderIcon.classList.add('hidden');
+                } else if (mode === 'ready') {
+                    els.placeholder.classList.add('hidden');
+                    els.placeholderSpinner.classList.add('hidden');
+                    els.placeholderIcon.classList.remove('hidden');
+                    els.video.classList.remove('hidden');
+                } else {
+                    els.video.classList.add('hidden');
+                    els.placeholder.classList.remove('hidden');
+                    els.placeholderSpinner.classList.add('hidden');
+                    els.placeholderIcon.classList.remove('hidden');
+                }
+            }
+
+            async function fetchWithTimeout(url, timeoutMs = 6000) {
+                const controller = new AbortController();
+                const timer = setTimeout(() => controller.abort(), timeoutMs);
+                try {
+                    const res = await fetch(url, { signal: controller.signal });
+                    clearTimeout(timer);
+                    return res;
+                } catch (err) {
+                    clearTimeout(timer);
+                    throw err;
+                }
+            }
+
+            async function discoverInstances() {
+                if (state.discoveryDone) return;
+                state.discoveryDone = true;
+
+                // Discover live Piped instances
+                try {
+                    const res = await fetchWithTimeout('https://piped-instances.kavin.rocks/', 4500);
+                    if (res.ok) {
+                        const list = await res.json();
+                        if (Array.isArray(list)) {
+                            const live = list
+                                .filter(item => item && item.api_url && item.up !== false)
+                                .map(item => item.api_url.replace(/\/$/, ''));
+                            state.discoveredPiped = [...new Set([...live, ...CURATED_PIPED_INSTANCES])];
+                        }
+                    }
+                } catch (_) {
+                    // Fallback to curated list
+                }
+
+                // Discover live Invidious instances
+                try {
+                    const res = await fetchWithTimeout('https://api.invidious.io/instances.json?sort_by=health', 4500);
+                    if (res.ok) {
+                        const list = await res.json();
+                        if (Array.isArray(list)) {
+                            const live = list
+                                .filter(entry => Array.isArray(entry) && entry[1] && entry[1].api === true && entry[1].uri)
+                                .map(entry => entry[1].uri.replace(/\/$/, ''));
+                            state.discoveredInvidious = [...new Set([...live, ...CURATED_INVIDIOUS_INSTANCES])];
+                        }
+                    }
+                } catch (_) {
+                    // Fallback to curated list
+                }
+            }
+
+            async function tryPipedInstance(baseUrl, videoId) {
+                const res = await fetchWithTimeout(`${baseUrl}/streams/${videoId}`, 6500);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || data.error || !Array.isArray(data.videoStreams)) {
+                    throw new Error('Invalid stream response');
+                }
+
+                const muxed = data.videoStreams
+                    .filter(s => s && s.url && s.videoOnly === false)
+                    .map(s => ({
+                        url: s.url,
+                        quality: s.quality || (s.height ? `${s.height}p` : 'Auto'),
+                        height: parseInt(s.height || s.quality, 10) || 0,
+                        mimeType: s.mimeType || ''
+                    }));
+
+                if (!muxed.length) throw new Error('No combined streams');
+
+                muxed.sort((a, b) => b.height - a.height);
+                return {
+                    title: data.title || 'Video',
+                    streams: muxed
+                };
+            }
+
+            async function tryInvidiousInstance(baseUrl, videoId) {
+                const res = await fetchWithTimeout(`${baseUrl}/api/v1/videos/${videoId}`, 6500);
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                const data = await res.json();
+                if (!data || data.error || !Array.isArray(data.formatStreams)) {
+                    throw new Error('Invalid stream response');
+                }
+
+                const muxed = data.formatStreams
+                    .filter(s => s && s.url)
+                    .map(s => {
+                        const resLabel = s.qualityLabel || s.resolution || 'Auto';
+                        // Prefer proxied URL through instance if available to avoid CORS/IP lock
+                        const proxiedUrl = s.url.startsWith('/') ? `${baseUrl}${s.url}` : s.url;
+                        return {
+                            url: proxiedUrl,
+                            quality: resLabel,
+                            height: parseInt(resLabel, 10) || 0,
+                            mimeType: s.type || ''
+                        };
+                    });
+
+                if (!muxed.length) throw new Error('No combined streams');
+
+                muxed.sort((a, b) => b.height - a.height);
+                return {
+                    title: data.title || 'Video',
+                    streams: muxed
+                };
+            }
+
+            async function fetchStreamsInBatches(instances, workerFn, videoId, batchSize = 4) {
+                for (let i = 0; i < instances.length; i += batchSize) {
+                    const batch = instances.slice(i, i + batchSize);
+                    try {
+                        const result = await Promise.any(batch.map(url => workerFn(url, videoId)));
+                        if (result && result.streams && result.streams.length) {
+                            return result;
+                        }
+                    } catch (_) {
+                        // Continue to next batch
+                    }
+                }
+                return null;
+            }
+
+            function updateTrimSettings(seekNow = false) {
+                const startSec = parseTimeToSeconds(els.startTimeInput.value);
+                const endSec = parseTimeToSeconds(els.endTimeInput.value);
+
+                state.startTime = startSec;
+                state.endTime = endSec;
+
+                if (startSec !== null || endSec !== null) {
+                    const startText = startSec !== null ? formatSeconds(startSec) : '0:00';
+                    const endText = endSec !== null ? formatSeconds(endSec) : 'End';
+                    els.trimBadge.textContent = `${startText} – ${endText}`;
+                    els.trimBadge.classList.remove('hidden');
+                } else {
+                    els.trimBadge.classList.add('hidden');
+                }
+
+                if (seekNow && state.videoId && !els.video.classList.contains('hidden')) {
+                    const target = startSec !== null ? startSec : 0;
+                    els.video.currentTime = target;
+                    els.video.play().catch(() => {});
+                    showToast('Trim updated');
+                }
+            }
+
+            function loadStreamIndex(index, preserveTime = false) {
+                const stream = state.combinedStreams[index];
+                if (!stream) return;
+
+                const savedTime = preserveTime ? els.video.currentTime : (state.startTime || 0);
+                const wasPaused = preserveTime ? els.video.paused : false;
+
+                state.currentStreamIndex = index;
+                els.qualitySelect.value = String(index);
+
+                els.video.src = stream.url;
+                els.video.load();
+
+                const onLoadedMetadata = () => {
+                    els.video.removeEventListener('loadedmetadata', onLoadedMetadata);
+                    if (savedTime > 0 && (!els.video.duration || savedTime < els.video.duration)) {
+                        els.video.currentTime = savedTime;
+                    }
+                    setPlayerState('ready');
+                    if (!wasPaused) {
+                        els.video.play().catch(() => {});
+                    }
+                };
+
+                const onStreamError = () => {
+                    els.video.removeEventListener('error', onStreamError);
+                    // Try next available stream quality if current stream fails to play
+                    if (index + 1 < state.combinedStreams.length) {
+                        loadStreamIndex(index + 1, preserveTime);
+                    } else {
+                        setPlayerState('idle');
+                        setStatusMessage('Unable to play video stream. Please try again.');
+                    }
+                };
+
+                els.video.addEventListener('loadedmetadata', onLoadedMetadata);
+                els.video.addEventListener('error', onStreamError, { once: true });
+            }
+
+            async function loadVideo() {
+                const videoId = extractYouTubeId(els.urlInput.value);
+                if (!videoId) {
+                    setStatusMessage('Please enter a valid video link.');
+                    return;
+                }
+
+                setStatusMessage('');
+                setPlayerState('loading');
+                els.videoMetaBar.classList.add('hidden');
+                els.loadBtn.disabled = true;
+                els.loadBtn.textContent = 'Loading...';
+
+                state.videoId = videoId;
+                updateTrimSettings(false);
+
+                try {
+                    await discoverInstances();
+
+                    // Probe Piped instances first, then fall back to Invidious instances
+                    let result = await fetchStreamsInBatches(state.discoveredPiped, tryPipedInstance, videoId, 5);
+                    if (!result) {
+                        result = await fetchStreamsInBatches(state.discoveredInvidious, tryInvidiousInstance, videoId, 4);
+                    }
+
+                    if (!result || !result.streams.length) {
+                        throw new Error('No playable streams found');
+                    }
+
+                    state.combinedStreams = result.streams;
+                    els.videoTitle.textContent = result.title;
+                    els.videoTitle.title = result.title;
+
+                    els.qualitySelect.innerHTML = '';
+                    result.streams.forEach((stream, idx) => {
+                        const opt = document.createElement('option');
+                        opt.value = String(idx);
+                        opt.textContent = stream.quality;
+                        els.qualitySelect.appendChild(opt);
+                    });
+
+                    els.videoMetaBar.classList.remove('hidden');
+                    loadStreamIndex(0, false);
+                } catch (_) {
+                    setPlayerState('idle');
+                    setStatusMessage('Unable to load video right now. Please try again.');
+                } finally {
+                    els.loadBtn.disabled = false;
+                    els.loadBtn.textContent = 'Load';
+                }
+            }
+
+            // Enforce start/end trimming during playback
+            els.video.addEventListener('timeupdate', () => {
+                if (state.startTime !== null && els.video.currentTime < state.startTime - 0.25) {
+                    els.video.currentTime = state.startTime;
+                }
+                if (state.endTime !== null && els.video.currentTime >= state.endTime) {
+                    if (els.loopTrimCheckbox.checked) {
+                        els.video.currentTime = state.startTime !== null ? state.startTime : 0;
+                        els.video.play().catch(() => {});
+                    } else {
+                        els.video.pause();
+                        els.video.currentTime = state.endTime;
+                    }
+                }
+            });
+
+            els.qualitySelect.addEventListener('change', (e) => {
+                const idx = parseInt(e.target.value, 10);
+                if (!isNaN(idx)) {
+                    loadStreamIndex(idx, true);
+                }
+            });
+
+            els.loadBtn.addEventListener('click', loadVideo);
+            els.urlInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') loadVideo();
+            });
+
+            els.clearBtn.addEventListener('click', () => {
+                els.urlInput.value = '';
+                els.urlInput.focus();
+            });
+
+            els.applyTrimBtn.addEventListener('click', () => updateTrimSettings(true));
+            els.startTimeInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') updateTrimSettings(true);
+            });
+            els.endTimeInput.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') updateTrimSettings(true);
+            });
+
+            els.shareLinkBtn.addEventListener('click', () => {
+                const videoId = extractYouTubeId(els.urlInput.value) || state.videoId;
+                if (!videoId) {
+                    showToast('Load a video first');
+                    return;
+                }
+                const url = new URL(window.location.href);
+                url.searchParams.set('v', videoId);
+                const startSec = parseTimeToSeconds(els.startTimeInput.value);
+                const endSec = parseTimeToSeconds(els.endTimeInput.value);
+                if (startSec !== null) url.searchParams.set('start', startSec);
+                else url.searchParams.delete('start');
+                if (endSec !== null) url.searchParams.set('end', endSec);
+                else url.searchParams.delete('end');
+                if (els.loopTrimCheckbox.checked) url.searchParams.set('loop', '1');
+                else url.searchParams.delete('loop');
+
+                const tempInput = document.createElement('input');
+                tempInput.value = url.toString();
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast('Link copied');
+            });
+
+            els.toggleSetupBtn.addEventListener('click', () => {
+                state.isControlsHidden = !state.isControlsHidden;
+                els.setupPanel.classList.toggle('hidden', state.isControlsHidden);
+                els.toggleSetupLabel.textContent = state.isControlsHidden ? 'Show Controls' : 'Hide Controls';
+            });
+
+            els.theaterBtn.addEventListener('click', () => {
+                state.isTheaterMode = !state.isTheaterMode;
+                if (state.isTheaterMode) {
+                    els.mainContainer.classList.remove('max-w-5xl');
+                    els.mainContainer.classList.add('max-w-7xl');
+                    els.theaterLabel.textContent = 'Standard View';
+                } else {
+                    els.mainContainer.classList.remove('max-w-7xl');
+                    els.mainContainer.classList.add('max-w-5xl');
+                    els.theaterLabel.textContent = 'Theater Mode';
+                }
+            });
+
+            // Initialize from URL query parameters if present
+            window.addEventListener('DOMContentLoaded', () => {
+                const params = new URLSearchParams(window.location.search);
+                const v = params.get('v');
+                const start = params.get('start');
+                const end = params.get('end');
+                const loop = params.get('loop');
+
+                if (start) els.startTimeInput.value = formatSeconds(Number(start));
+                if (end) els.endTimeInput.value = formatSeconds(Number(end));
+                if (loop === '1') els.loopTrimCheckbox.checked = true;
+                if (v) {
+                    els.urlInput.value = `https://youtu.be/${v}`;
+                    loadVideo();
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
